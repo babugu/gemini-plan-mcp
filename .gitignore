@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Local runtime state & logs
+.logs/
+state.json
+*.log
+*.log.*
+
+# Local private configuration & overrides
+workspaces.json
+daemon.local.json
+*.local.json
+profiles/PLANNER_PROFILE.local.md
+.env
+.env.*
+
+# Task handoff artifacts
+.handoff/

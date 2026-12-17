@@ -1,0 +1,11 @@
+{
+  "default": "my-app",
+  "workspaces": {
+    "my-app": "C:\\Projects\\my-app",
+    "backend-api": "/path/to/backend-api"
+  },
+  "denyPaths": {
+    "my-app": [".local-secrets", "private-notes"],
+    "backend-api": [".logs", "backups"]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "port": 3847,
+  "publicUrl": "https://plan.example.com",
+  "sshHost": "your-vps",
+  "noTunnel": false
+}
