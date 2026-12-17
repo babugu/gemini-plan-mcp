@@ -200,6 +200,23 @@ Privacy is isolated across three layers:
 
 ---
 
+## Optional Companion Channel: Google Drive Artifact Bridge
+
+Because `gemini-plan-mcp` is intentionally **text-only** (`read_file` rejects binary files and caps reads at 256 KB, while `write_plan` writes only Markdown plans), you can pair it with a dedicated **Google Drive** exchange folder to pass binary or large artifacts between **Gemini Web** (native Drive integration) and your local Coding Agent (e.g., **Antigravity** with the Google Drive plugin, or any agent using a Drive MCP/CLI):
+
+| Channel | Scope | Typical Payloads |
+| :--- | :--- | :--- |
+| **`gemini-plan-mcp`** (Code & Plan Plane) | Live read-only repo inspection + task-isolated plan write-back | Source code, `git_inspect` diffs, `.handoff/tasks/<task>/PLAN.md` & `RESULT.md` |
+| **Google Drive Bridge** (Optional Artifact Plane) | Asynchronous binary / rich-media exchange via a dedicated folder (e.g., `Agent-Handoff/<project>/`) | UI screenshots, design mockups, PDFs, diagrams, spreadsheets, large logs |
+
+### Sanitization & Privacy Rules for the Drive Channel
+- **Dedicated folder only**: Scope uploads/reads to a single exchange folder (e.g., `Agent-Handoff/<project>/`); never expose your entire Drive root.
+- **No runtime or secret files**: Never upload `.env*`, `workspaces.json`, `daemon.local.json`, `state.json`, `.logs/`, private keys, tokens, or unredacted terminal screenshots.
+- **Scrub metadata before upload**: Strip EXIF/GPS/XMP metadata from images and personal author/path metadata from PDFs before placing them in the exchange folder.
+- **Keep Drive identifiers out of Git**: Never commit real Google Drive folder IDs, share URLs, account emails, or OAuth tokens into repositories — use `<drive-folder-id>` placeholders in docs and configs.
+
+---
+
 ## Local Verification & Privacy Pre-Flight Check
 
 ```bash

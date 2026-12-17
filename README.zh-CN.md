@@ -198,6 +198,23 @@ cp profiles/PLANNER_PROFILE.example.md profiles/PLANNER_PROFILE.local.md
 
 ---
 
+## 可选协同通道：Google Drive 二进制与大文件传递管道
+
+`gemini-plan-mcp` 有意保持**纯文本最小权限边界**（`read_file` 拒绝二进制文件且单次上限 256 KB，`write_plan` 仅写 Markdown 计划）。如需在 **Gemini Web**（原生支持 Google Drive 附件/读取）与本地 Coding Agent（如启用 Google Drive 插件的 **Antigravity**，或其他集成 Drive MCP/CLI 的本地 Agent）之间传递截图、PDF 或大文件，可配合一个**专用 Google Drive 交换目录**组成双通道闭环：
+
+| 通道 | 职责定位 | 典型载体 |
+| :--- | :--- | :--- |
+| **`gemini-plan-mcp`**（代码与规划通道） | 实时只读调研代码库 + 任务隔离的计划落盘 | 源码、`git_inspect` 变更、`.handoff/tasks/<task>/PLAN.md` 与 `RESULT.md` |
+| **Google Drive 管道**（可选附件通道） | 借助专用交换目录（如 `Agent-Handoff/<project>/`）异步互传非文本与大体积产物 | UI 截图、设计稿、PDF、图表、表格、长日志等 |
+
+### 云盘管道脱敏与隐私红线
+- **单目录隔离**：仅使用专用交换子目录（如 `Agent-Handoff/<project>/`），切勿向 Agent 敞开整个云盘根目录。
+- **严禁上传运行态与凭据**：绝不上传 `.env*`、`workspaces.json`、`daemon.local.json`、`state.json`、`.logs/`、私钥、Token 或含未打码凭据/路径/邮箱的截图。
+- **上传前先清洗元数据**：图片剥离 EXIF/GPS/XMP，PDF 清除作者名与本机路径等隐藏属性后再放入交换目录。
+- **云盘标识不入库**：真实 Google Drive 文件夹 ID、分享链接、Google 账号邮箱与 OAuth 凭据严禁写入 Git 仓库，文档与配置示例统一使用 `<drive-folder-id>` 占位符。
+
+---
+
 ## 本地校验与防泄密自检
 
 ```bash

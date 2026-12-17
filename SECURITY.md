@@ -32,6 +32,7 @@ The following files hold local machine paths, private URLs, OAuth hashes/tokens,
 - `state.json` (OAuth client credentials hash, PIN hash, and active token records — stored in OS-private `%LOCALAPPDATA%\gemini-plan-mcp` or `~/.config/gemini-plan-mcp` with `0700`/`0600` permissions)
 - `.logs/` (`daemon.log`, `audit.jsonl`, `oauth-diag.jsonl`)
 - `.handoff/` (task plans and execution results)
+- Any Google Drive folder IDs, share URLs, account emails, or OAuth tokens if you also use the optional Google Drive artifact bridge (never upload local runtime/secret files or unredacted screenshots/PDFs to a shared Drive folder).
 
 Before pushing changes or opening a pull request, always run:
 
